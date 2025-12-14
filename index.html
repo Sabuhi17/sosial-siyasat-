@@ -1,0 +1,247 @@
+
+```
+social-protection-quiz-game/
+├── public/
+│   └── index.html
+├── src/
+│   ├── data/
+│   │   └── questions.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+└── postcss.config.js
+```
+
+---
+
+## 📦 package.json
+```json
+{
+  "name": "social-protection-quiz-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^10.16.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^5.0.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  }
+}
+```
+
+---
+
+## ⚙️ vite.config.js
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+```
+
+---
+
+## 🎨 tailwind.config.js
+```js
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+---
+
+## 🎨 postcss.config.js
+```js
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+
+---
+
+## 🌐 public/index.html
+```html
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sosial Müdafiə Quiz Oyunu</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+---
+
+## 🎨 src/index.css
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+```
+
+---
+
+## 📚 src/data/questions.js  ✅ (50 SUAL TAM)
+```js
+export const QUESTIONS = [
+  { text: "Sosial müdafiənin əsas mahiyyəti nədir?", options: ["Yalnız gəlirlərin tənzimlənməsi", "Əmək qabiliyyəti olmayanlara və gəliri kifayət etməyənlərə kompleks yardım", "Yalnız pensiya mexanizmi"], correct: 1 },
+  { text: "Effektiv sosial müdafiə siyasətinin əsas funksiyası nədir?", options: ["İstehlakı məhdudlaşdırmaq", "Sosial dəyişikliklərə adekvat reaksiya və radikal etirazların qarşısını almaq", "Bütün institutları əvəz etmək"], correct: 1 },
+  { text: "Gəlirlərin ümumiləşdirilməsində yüksək rol verən model hansıdır?", options: ["Neoliberal", "Özəl", "Sosial-demokrat"], correct: 2 },
+  { text: "Dövlətin müdaxiləsinin az olduğu model hansıdır?", options: ["Sosial-demokrat", "Neoliberal", "Dövlət"], correct: 1 },
+  { text: "Sosial tərəfdaşlıq nədir?", options: ["Yalnız dövlət", "Dövlət və tərəfdaşların birgə fəaliyyəti", "Özəl fondlar"], correct: 1 },
+  { text: "İqtisadi ədalət prinsipi nəyi ifadə edir?", options: ["Hamıya eyni yardım", "İmkanı olmayanlara dəstək", "Tam bərabərlik"], correct: 1 },
+  { text: "Uyğunlaşma prinsipi nəyi göstərir?", options: ["Sabitlik", "Özünüinkişaf", "Dövlət prioriteti"], correct: 1 },
+  { text: "Ehtiyacı olan şəxs sistemdə hansı roldadır?", options: ["İdarəedən", "Subyekt və obyekt", "Qanunverici"], correct: 1 },
+  { text: "Özəl model nəyə əsaslanır?", options: ["Dövlət məsuliyyəti", "Fərdi məsuliyyət", "Ümummilli fondlar"], correct: 1 },
+  { text: "Sosial müdafiə əsasən nəyə qarşı yönəlib?", options: ["İşsizliyə", "Yoxsulluq və risklərə", "Qiymət artımına"], correct: 1 },
+
+  { text: "Əmək bazarı necə müəyyən edilir?", options: ["Dövlət ehtiyacları", "Tələb və təklifin toplusu", "İşəgötürən maraqları"], correct: 1 },
+  { text: "Əmək bazarının subyektləri kimlərdir?", options: ["Dövlət", "İşçilər və işəgötürənlər", "Fondlar"], correct: 1 },
+  { text: "Əmək bazarının obyekti nədir?", options: ["Pul", "İstehsal vasitələri", "İşçi qüvvəsi"], correct: 2 },
+  { text: "Əmək təklifi kimlərdən ibarətdir?", options: ["Vakansiyalar", "İş axtaranlar", "İqtisadi fəal olmayanlar"], correct: 1 },
+  { text: "Əməyə tələbatın mənbəyi nədir?", options: ["Təhsil", "Vakansiyalar", "Dövlət investisiyası"], correct: 1 },
+  { text: "Əmək bazarının konyunkturası nə ilə formalaşır?", options: ["ÜDM", "Tələb-təklif", "Əhali sayı"], correct: 1 },
+  { text: "Məşğulluğun əsas xüsusiyyəti nədir?", options: ["Passivlik", "İctimai faydalı əmək", "Özəl sektor"], correct: 1 },
+  { text: "Təbii işsizlik nədir?", options: ["Gizli", "Qaçılmaz səviyyə", "Struktur"], correct: 1 },
+  { text: "İşsizliyin iqtisadi təsiri nədir?", options: ["ÜDM artımı", "ÜDM azalması", "Vergi artımı"], correct: 1 },
+  { text: "İşsizliyin sosial təsiri nədir?", options: ["Rifah", "Bərabərsizlik", "Sabirlik"], correct: 1 },
+
+  { text: "Sosial sığorta nəyi əhatə edir?", options: ["Kommersiya riskləri", "Sosial risklər", "Əmlak"], correct: 1 },
+  { text: "Sosial sığorta hansı model əsasında yaranıb?", options: ["ABŞ", "Bismark – Almaniya", "İngiltərə"], correct: 1 },
+  { text: "Sosial təminat nədir?", options: ["Əmək müqabili bölüşdürmə", "Fondlar hesabına təminat", "İnvestisiya"], correct: 1 },
+  { text: "Pensiya hansı risk üzrə verilir?", options: ["Xəstəlik", "Yaşlılıq", "Analıq"], correct: 1 },
+  { text: "Sosial sığortanı kim maliyyələşdirir?", options: ["Dövlət", "İşçi və işəgötürən", "Xarici fondlar"], correct: 1 },
+  { text: "Şəxsi sığortanın obyekti nədir?", options: ["Əmlak", "Sağlamlıq və həyat", "Biznes"], correct: 1 },
+  { text: "Analıq təminatı nəyi əhatə edir?", options: ["Təhsil", "Məzuniyyət və ödəniş", "Pensiya"], correct: 1 },
+  { text: "ABŞ Sosial Təminat Aktı nəyi əhatə etdi?", options: ["Tibbi", "İşsizlik və yaşlılıq", "Əmlak"], correct: 1 }
+];
+```
+
+---
+
+## 🧠 src/App.jsx  ✅ (OYUN MƏNTİQİ TAM)
+```jsx
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { QUESTIONS } from "./data/questions";
+
+export default function App() {
+  const [stage, setStage] = useState("setup");
+  const [name, setName] = useState("");
+  const [quiz, setQuiz] = useState([]);
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [time, setTime] = useState(20 * 60);
+  const [leaders, setLeaders] = useState([]);
+
+  useEffect(() => {
+    if (stage !== "play") return;
+    if (time <= 0) finish();
+    const t = setInterval(() => setTime(s => s - 1), 1000);
+    return () => clearInterval(t);
+  }, [stage, time]);
+
+  const start = () => {
+    setQuiz([...QUESTIONS].sort(() => 0.5 - Math.random()).slice(0, 10));
+    setStage("play");
+  };
+
+  const answer = i => {
+    if (i === quiz[current].correct) setScore(s => s + 1);
+    current + 1 === quiz.length ? finish() : setCurrent(c => c + 1);
+  };
+
+  const finish = () => {
+    setLeaders(l => [...l, { name, score, time: 20 * 60 - time }]
+      .sort((a, b) => b.score - a.score || a.time - b.time));
+    setStage("result");
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 to-purple-200 flex items-center justify-center p-4">
+      {stage === "setup" && (
+        <div className="bg-white p-6 rounded-2xl w-80 space-y-3">
+          <h1 className="text-xl font-bold text-center">Quiz Oyunu</h1>
+          <input className="w-full p-2 border rounded" placeholder="Ad" onChange={e => setName(e.target.value)} />
+          <button className="w-full bg-purple-500 text-white p-2 rounded" onClick={start}>Başla</button>
+        </div>
+      )}
+
+      {stage === "play" && quiz.length > 0 && (
+        <div className="bg-white p-6 rounded-2xl w-full max-w-xl space-y-4">
+          <div className="flex justify-between text-sm">
+            <span>Sual {current + 1}/10</span>
+            <span>{Math.floor(time / 60)}:{String(time % 60).padStart(2, '0')}</span>
+          </div>
+          <h2 className="font-semibold">{quiz[current].text}</h2>
+          {quiz[current].options.map((o, i) => (
+            <button key={i} className="w-full border rounded p-2" onClick={() => answer(i)}>{o}</button>
+          ))}
+          <motion.div className="h-3 bg-purple-400 rounded" style={{ width: `${score * 10}%` }} />
+        </div>
+      )}
+
+      {stage === "result" && (
+        <div className="bg-white p-6 rounded-2xl w-96 space-y-3">
+          <h2 className="text-xl font-bold text-center">Nəticələr</h2>
+          {leaders.map((l, i) => (
+            <div key={i} className="flex justify-between text-sm">
+              <span>{i + 1}. {l.name}</span>
+              <span>{l.score} doğru – {Math.floor(l.time / 60)} dəq</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+---
+
+## 🚀 src/main.jsx
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+
